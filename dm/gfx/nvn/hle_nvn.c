@@ -1157,6 +1157,16 @@ static int keys_hash(const NVNshaderData *sd, int mapped, uint8_t out[8]) {
     } else plat_sha256_update(&hc, sd->control, nctl);
     if (code) plat_sha256_update(&hc, (const void *)(uintptr_t)sd->data, ncode);
     plat_sha256_final(md, &hc); memcpy(out, md, 8);
+    // DM_XP_SHCODE=<dir> (diagnostic): the guest code area of each NVN2 shader keyed, once, as <dir>/<key>.bin, with its lengths logged (control +0x38 instructions, +0x4c registers)
+    static const char *xd; static int xi; if (!xi) { xi = 1; xd = getenv("DM_XP_SHCODE"); }
+    if (xd && code && ctl_version(sd->control) == 0xc9) {
+        char pth[512]; snprintf(pth, sizeof pth, "%s/%02x%02x%02x%02x%02x%02x%02x%02x.bin", xd, md[0], md[1], md[2], md[3], md[4], md[5], md[6], md[7]);
+        if (access(pth, F_OK)) {
+            const uint8_t *c = sd->control; uint32_t il, rc; memcpy(&il, c + 0x38, 4); memcpy(&rc, c + 0x4c, 4);
+            FILE *f = fopen(pth, "wb"); if (f) { fwrite(c, 1, 0xd8, f); fwrite((const void *)(uintptr_t)sd->data, 1, ncode, f); fclose(f); }
+            LOG("xp shcode %02x%02x%02x%02x%02x%02x%02x%02x: stage %u, instructions %u bytes, code area %u, registers %u", md[0], md[1], md[2], md[3], md[4], md[5], md[6], md[7], c[0x56], il, ncode, rc);
+        }
+    }
     return 1;
 }
 int prog_key(const prog_t *p, unsigned st, uint8_t key[8]) {
