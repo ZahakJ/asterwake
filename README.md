@@ -11,6 +11,10 @@ Built and tested on the AYN Thor.</p>
 <p align="center"><a href="https://ko-fi.com/dare_dev"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Tip the developer on Ko-fi"></a><br>
 <sub>An optional personal tip to the developer. It buys nothing: no builds, features, early access or support, and Asterwake is the same for everyone.</sub></p>
 
+> [!IMPORTANT]
+> This branch is **Asterwake+**, my unofficial build with extra speed-ups for Ocarina of Time on the AYN Thor.
+> See [ASTERWAKE-PLUS.md](ASTERWAKE-PLUS.md) for what's different, the download and the settings. Everything below is upstream's README.
+
 > [!NOTE]
 > Unofficial and experimental. Not affiliated with Nintendo. No game dumps, firmware, keys or complete translated
 > shader libraries are included: use your own dump, made from your own console. [More](docs/players/about.md).
